@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Nos vamos a Estopa! — Valencia</title>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #b91c1c;
+      --border: #e4e4e7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .poster-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #09090b;
+      margin-bottom: 20px;
+    }
+
+    .poster-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .countdown-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 10px;
+      text-align: center;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .time-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .time-num {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .details {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .row span:first-child {
+      color: var(--muted);
+    }
+
+    .row span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #fafafa;
+      border: 1px dashed #d4d4d8;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .note strong {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="tag">Planazo juntos</div>
+      <h1>¡Vamos, que nos vamos de concierto!</h1>
+      <p class="subtitle">Los dos juntitos rumbo a Valencia para ver a Estopa.</p>
+
+      <div class="poster-box">
+        <!-- Guarda tu imagen del cartel en la misma carpeta con este nombre -->
+        <img src="cartel.jpeg" alt="Estopa en Valencia - 9 de junio de 2027 - Gira de LA MKT" />
+      </div>
+
+      <p class="countdown-title">Cuenta atrás para el concierto</p>
+      <div class="countdown" aria-live="polite">
+        <div class="time-box">
+          <span class="time-num" id="days">--</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="hours">--</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="minutes">--</span>
+          <span class="time-label">Min</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="seconds">--</span>
+          <span class="time-label">Seg</span>
+        </div>
+      </div>
+
+      <div class="details">
+        <div class="row">
+          <span>Artista</span>
+          <span>Estopa · Gira de LA MKT</span>
+        </div>
+        <div class="row">
+          <span>Fecha</span>
+          <span>Miércoles, 9 de junio de 2027</span>
+        </div>
+        <div class="row">
+          <span>Horarios</span>
+          <span>Apertura 19:30 h · Inicio 21:30 h</span>
+        </div>
+        <div class="row">
+          <span>Lugar</span>
+          <span>Estadi Ciutat de Valencia</span>
+        </div>
+        <div class="row">
+          <span>Dirección</span>
+          <span>C/ de Sant Vicent de Paül, 44, Rascanya</span>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Entradas aseguradas:</strong> ya están compradas. Los QR oficiales llegarán al móvil unos días antes del concierto.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 9 de junio de 2027 a las 19:30 (apertura de puertas)
+    const targetDate = new Date("2027-06-09T19:30:00+02:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "0";
+        document.getElementById("minutes").textContent = "0";
+        document.getElementById("seconds").textContent = "0";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
